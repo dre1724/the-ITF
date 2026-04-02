@@ -1,0 +1,681 @@
+######## Filtered Version
+power_itf_baseline_100_300 = []
+period_itf_baseline_100_300 = []
+ar1_itf_baseline_100_300 = []
+conf95_itf_baseline_100_300 = []
+for r in range (0,50):
+    itf = itf_filtered_baseline_100_300.isel(r=r).values
+    
+# Power spectrum for ITF
+    freq_itf_baseline, power_itf_baseline = periodogram(itf)
+    model_itf_baseline = AutoReg(itf, lags=1, old_names=False).fit()
+    phi_itf_baseline = model_itf_baseline.params[1]
+    sigma2_itf_baseline = model_itf_baseline.sigma2
+    ar1_itf_baseline = sigma2_itf_baseline / (1 + phi_itf_baseline**2 - 2 * phi_itf_baseline * np.cos(2 * np.pi * freq_itf_baseline))
+    conf95_itf_baseline = ar1_itf_baseline * chi2.ppf(0.99, 2) / 2
+    period_itf_baseline = 1 / freq_itf_baseline[1:]
+    power_itf_baseline = power_itf_baseline[1:]
+    ar1_itf_baseline = ar1_itf_baseline[1:]
+    conf95_itf_baseline = conf95_itf_baseline[1:]
+    time_itf_baseline = np.arange(len(itf)) / 12
+    power_itf_baseline_100_300.append(power_itf_baseline)
+    period_itf_baseline_100_300.append(period_itf_baseline)
+    ar1_itf_baseline_100_300.append(ar1_itf_baseline)
+    conf95_itf_baseline_100_300.append(conf95_itf_baseline)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_itf_baseline_100_300_mean = np.mean(power_itf_baseline_100_300,axis=0)
+ar1_itf_baseline_100_300_mean = np.mean(ar1_itf_baseline_100_300,axis=0)
+conf95_itf_baseline_100_300_mean = np.mean(conf95_itf_baseline_100_300,axis=0)
+#--------------------------------------------------------------------
+power_itf_10deg_100_300 = []
+period_itf_10deg_100_300 = []
+ar1_itf_10deg_100_300 = []
+conf95_itf_10deg_100_300 = []
+for r in range (0,50):
+    itf = itf_filtered_10deg_100_300.isel(r=r).values
+    
+# Power spectrum for ITF
+    freq_itf_10deg, power_itf_10deg = periodogram(itf)
+    model_itf_10deg = AutoReg(itf, lags=1, old_names=False).fit()
+    phi_itf_10deg = model_itf_10deg.params[1]
+    sigma2_itf_10deg = model_itf_10deg.sigma2
+    ar1_itf_10deg = sigma2_itf_10deg / (1 + phi_itf_10deg**2 - 2 * phi_itf_10deg * np.cos(2 * np.pi * freq_itf_10deg))
+    conf95_itf_10deg = ar1_itf_10deg * chi2.ppf(0.99, 2) / 2
+    period_itf_10deg = 1 / freq_itf_10deg[1:]
+    power_itf_10deg = power_itf_10deg[1:]
+    ar1_itf_10deg = ar1_itf_10deg[1:]
+    conf95_itf_10deg = conf95_itf_10deg[1:]
+    time_itf_10deg = np.arange(len(itf)) / 12
+    power_itf_10deg_100_300.append(power_itf_10deg)
+    period_itf_10deg_100_300.append(period_itf_10deg)
+    ar1_itf_10deg_100_300.append(ar1_itf_10deg)
+    conf95_itf_10deg_100_300.append(conf95_itf_10deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_itf_10deg_100_300_mean = np.mean(power_itf_10deg_100_300,axis=0)
+ar1_itf_10deg_100_300_mean = np.mean(ar1_itf_10deg_100_300,axis=0)
+conf95_itf_10deg_100_300_mean = np.mean(conf95_itf_10deg_100_300,axis=0)
+#--------------------------------------------------------------------
+power_itf_15deg_100_300 = []
+period_itf_15deg_100_300 = []
+ar1_itf_15deg_100_300 = []
+conf95_itf_15deg_100_300 = []
+for r in range (0,50):
+    itf = itf_filtered_15deg_100_300.isel(r=r).values
+    
+# Power spectrum for ITF
+    freq_itf_15deg, power_itf_15deg = periodogram(itf)
+    model_itf_15deg = AutoReg(itf, lags=1, old_names=False).fit()
+    phi_itf_15deg = model_itf_15deg.params[1]
+    sigma2_itf_15deg = model_itf_15deg.sigma2
+    ar1_itf_15deg = sigma2_itf_15deg / (1 + phi_itf_15deg**2 - 2 * phi_itf_15deg * np.cos(2 * np.pi * freq_itf_15deg))
+    conf95_itf_15deg = ar1_itf_15deg * chi2.ppf(0.99, 2) / 2
+    period_itf_15deg = 1 / freq_itf_15deg[1:]
+    power_itf_15deg = power_itf_15deg[1:]
+    ar1_itf_15deg = ar1_itf_15deg[1:]
+    conf95_itf_15deg = conf95_itf_15deg[1:]
+    time_itf_15deg = np.arange(len(itf)) / 12
+    power_itf_15deg_100_300.append(power_itf_15deg)
+    period_itf_15deg_100_300.append(period_itf_15deg)
+    ar1_itf_15deg_100_300.append(ar1_itf_15deg)
+    conf95_itf_15deg_100_300.append(conf95_itf_15deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_itf_15deg_100_300_mean = np.mean(power_itf_15deg_100_300,axis=0)
+ar1_itf_15deg_100_300_mean = np.mean(ar1_itf_15deg_100_300,axis=0)
+conf95_itf_15deg_100_300_mean = np.mean(conf95_itf_15deg_100_300,axis=0)
+#--------------------------------------------------------------------
+power_itf_20deg_100_300 = []
+period_itf_20deg_100_300 = []
+ar1_itf_20deg_100_300 = []
+conf95_itf_20deg_100_300 = []
+for r in range (0,50):
+    itf = itf_filtered_20deg_100_300.isel(r=r).values
+    
+# Power spectrum for ITF
+    freq_itf_20deg, power_itf_20deg = periodogram(itf)
+    model_itf_20deg = AutoReg(itf, lags=1, old_names=False).fit()
+    phi_itf_20deg = model_itf_20deg.params[1]
+    sigma2_itf_20deg = model_itf_20deg.sigma2
+    ar1_itf_20deg = sigma2_itf_20deg / (1 + phi_itf_20deg**2 - 2 * phi_itf_20deg * np.cos(2 * np.pi * freq_itf_20deg))
+    conf95_itf_20deg = ar1_itf_20deg * chi2.ppf(0.99, 2) / 2
+    period_itf_20deg = 1 / freq_itf_20deg[1:]
+    power_itf_20deg = power_itf_20deg[1:]
+    ar1_itf_20deg = ar1_itf_20deg[1:]
+    conf95_itf_20deg = conf95_itf_20deg[1:]
+    time_itf_20deg = np.arange(len(itf)) / 12
+    power_itf_20deg_100_300.append(power_itf_20deg)
+    period_itf_20deg_100_300.append(period_itf_20deg)
+    ar1_itf_20deg_100_300.append(ar1_itf_20deg)
+    conf95_itf_20deg_100_300.append(conf95_itf_20deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_itf_20deg_100_300_mean = np.mean(power_itf_20deg_100_300,axis=0)
+ar1_itf_20deg_100_300_mean = np.mean(ar1_itf_20deg_100_300,axis=0)
+conf95_itf_20deg_100_300_mean = np.mean(conf95_itf_20deg_100_300,axis=0)
+#--------------------------------------------------------------------
+
+
+
+
+
+power_enso_baseline = []
+period_enso_baseline = []
+
+for r in range (0,50):
+    enso = enso_filtered_baseline.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_enso_baseline, powerx_enso_baseline = periodogram(enso)
+    
+    periodx_enso_baseline = 1 / freqx_enso_baseline[1:]
+    powerx_enso_baseline = powerx_enso_baseline[1:]
+    
+    time_enso_baseline = np.arange(len(enso)) / 12
+    power_enso_baseline.append(powerx_enso_baseline)
+    period_enso_baseline.append(periodx_enso_baseline)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_enso_baseline_mean = np.mean(power_enso_baseline,axis=0)
+
+#--------------------------------------------------------------------
+power_enso_10deg = []
+period_enso_10deg = []
+
+for r in range (0,50):
+    enso = enso_filtered_10deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_enso_10deg, powerx_enso_10deg = periodogram(enso)
+    
+    periodx_enso_10deg = 1 / freqx_enso_10deg[1:]
+    powerx_enso_10deg = powerx_enso_10deg[1:]
+    
+    time_enso_10deg = np.arange(len(enso)) / 12
+    power_enso_10deg.append(powerx_enso_10deg)
+    period_enso_10deg.append(periodx_enso_10deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_enso_10deg_mean = np.mean(power_enso_10deg,axis=0)
+
+#--------------------------------------------------------------------
+power_enso_15deg = []
+period_enso_15deg = []
+
+for r in range (0,50):
+    enso = enso_filtered_15deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_enso_15deg, powerx_enso_15deg = periodogram(enso)
+    
+    periodx_enso_15deg = 1 / freqx_enso_15deg[1:]
+    powerx_enso_15deg = powerx_enso_15deg[1:]
+    
+    time_enso_15deg = np.arange(len(enso)) / 12
+    power_enso_15deg.append(powerx_enso_15deg)
+    period_enso_15deg.append(periodx_enso_15deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_enso_15deg_mean = np.mean(power_enso_15deg,axis=0)
+
+#--------------------------------------------------------------------
+power_enso_20deg = []
+period_enso_20deg = []
+
+for r in range (0,50):
+    enso = enso_filtered_20deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_enso_20deg, powerx_enso_20deg = periodogram(enso)
+    
+    periodx_enso_20deg = 1 / freqx_enso_20deg[1:]
+    powerx_enso_20deg = powerx_enso_20deg[1:]
+    
+    time_enso_20deg = np.arange(len(enso)) / 12
+    power_enso_20deg.append(powerx_enso_20deg)
+    period_enso_20deg.append(periodx_enso_20deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_enso_20deg_mean = np.mean(power_enso_20deg,axis=0)
+
+#--------------------------------------------------------------------
+
+
+power_iod_baseline = []
+period_iod_baseline = []
+
+for r in range (0,50):
+    iod = iod_filtered_baseline.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_iod_baseline, powerx_iod_baseline = periodogram(iod)
+    
+    periodx_iod_baseline = 1 / freqx_iod_baseline[1:]
+    powerx_iod_baseline = powerx_iod_baseline[1:]
+    
+    time_iod_baseline = np.arange(len(iod)) / 12
+    power_iod_baseline.append(powerx_iod_baseline)
+    period_iod_baseline.append(periodx_iod_baseline)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_iod_baseline_mean = np.mean(power_iod_baseline,axis=0)
+
+#--------------------------------------------------------------------
+power_iod_10deg = []
+period_iod_10deg = []
+
+for r in range (0,50):
+    iod = iod_filtered_10deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_iod_10deg, powerx_iod_10deg = periodogram(iod)
+    
+    periodx_iod_10deg = 1 / freqx_iod_10deg[1:]
+    powerx_iod_10deg = powerx_iod_10deg[1:]
+    
+    time_iod_10deg = np.arange(len(iod)) / 12
+    power_iod_10deg.append(powerx_iod_10deg)
+    period_iod_10deg.append(periodx_iod_10deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_iod_10deg_mean = np.mean(power_iod_10deg,axis=0)
+
+#--------------------------------------------------------------------
+power_iod_15deg = []
+period_iod_15deg = []
+
+for r in range (0,50):
+    iod = iod_filtered_15deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_iod_15deg, powerx_iod_15deg = periodogram(iod)
+    
+    periodx_iod_15deg = 1 / freqx_iod_15deg[1:]
+    powerx_iod_15deg = powerx_iod_15deg[1:]
+    
+    time_iod_15deg = np.arange(len(iod)) / 12
+    power_iod_15deg.append(powerx_iod_15deg)
+    period_iod_15deg.append(periodx_iod_15deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_iod_15deg_mean = np.mean(power_iod_15deg,axis=0)
+
+#--------------------------------------------------------------------
+power_iod_20deg = []
+period_iod_20deg = []
+
+for r in range (0,50):
+    iod = iod_filtered_20deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_iod_20deg, powerx_iod_20deg = periodogram(iod)
+    
+    periodx_iod_20deg = 1 / freqx_iod_20deg[1:]
+    powerx_iod_20deg = powerx_iod_20deg[1:]
+    
+    time_iod_20deg = np.arange(len(iod)) / 12
+    power_iod_20deg.append(powerx_iod_20deg)
+    period_iod_20deg.append(periodx_iod_20deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_iod_20deg_mean = np.mean(power_iod_20deg,axis=0)
+
+#--------------------------------------------------------------------
+
+#--------------------------------------------------------------------
+fig, axs = plt.subplots(1, 3, figsize=(18, 6))
+axs[0].plot(period_itf_baseline_100_300[0][:], power_itf_baseline_100_300_mean, label="Baseline", color="k")
+axs[0].plot(period_itf_10deg_100_300[0][:], power_itf_10deg_100_300_mean, label="10deg", color="r")
+axs[0].plot(period_itf_15deg_100_300[0][:], power_itf_15deg_100_300_mean, label="15deg", color="g")
+axs[0].plot(period_itf_20deg_100_300[0][:], power_itf_20deg_100_300_mean, label="20deg", color="b")
+xticks = [(8*12), (4*12), (2*12), (1*12), (0.5*12)]
+xticklabels = [f"{(xtick)/12:.1f}" if xtick != 0 else 'Inf' for xtick in xticks]
+axs[0].set_xticks(xticks, xticklabels)
+axs[0].set_xlim(0, 120)
+axs[0].set_xlabel("Period (years)")
+axs[0].set_ylabel("Power")
+axs[0].set_title("ITF")
+axs[0].grid(True)
+axs[0].legend()
+
+axs[1].plot(period_enso_baseline[1][:], power_enso_baseline_mean, label="Baseline", color="k")
+axs[1].plot(period_enso_10deg[1][:], power_enso_10deg_mean, label="10deg", color="r")
+axs[1].plot(period_enso_15deg[1][:], power_enso_15deg_mean, label="15deg", color="g")
+axs[1].plot(period_enso_20deg[1][:], power_enso_20deg_mean, label="20deg", color="b")
+xticks = [(8*12), (4*12), (2*12), (1*12), (0.5*12)]
+xticklabels = [f"{(xtick)/12:.1f}" if xtick != 0 else 'Inf' for xtick in xticks]
+axs[1].set_xticks(xticks, xticklabels)
+axs[1].set_xlim(0, 120)
+axs[1].set_xlabel("Period (years)")
+axs[1].set_ylabel("Power")
+axs[1].set_title("ENSO")
+axs[1].grid(True)
+axs[1].legend()
+
+axs[2].plot(period_iod_baseline[2][:], power_iod_baseline_mean, label="Baseline", color="k")
+axs[2].plot(period_iod_10deg[2][:], power_iod_10deg_mean, label="10deg", color="r")
+axs[2].plot(period_iod_15deg[2][:], power_iod_15deg_mean, label="15deg", color="g")
+axs[2].plot(period_iod_20deg[2][:], power_iod_20deg_mean, label="20deg", color="b")
+xticks = [(8*12), (4*12), (2*12), (1*12), (0.5*12)]
+xticklabels = [f"{(xtick)/12:.1f}" if xtick != 0 else 'Inf' for xtick in xticks]
+axs[2].set_xticks(xticks, xticklabels)
+axs[2].set_xlim(0, 120)
+axs[2].set_xlabel("Period (years)")
+axs[2].set_ylabel("Power")
+axs[2].set_title("IOD")
+axs[2].grid(True)
+axs[2].legend()
+plt.suptitle('Filtered Signal Spectrum',fontsize=16)
+
+######## Unfiltered Version
+power_itf_baseline_100_300 = []
+period_itf_baseline_100_300 = []
+ar1_itf_baseline_100_300 = []
+conf95_itf_baseline_100_300 = []
+for r in range (0,50):
+    itf = itf_baseline_100_300.isel(r=r).values
+    
+# Power spectrum for ITF
+    freq_itf_baseline, power_itf_baseline = periodogram(itf)
+    model_itf_baseline = AutoReg(itf, lags=1, old_names=False).fit()
+    phi_itf_baseline = model_itf_baseline.params[1]
+    sigma2_itf_baseline = model_itf_baseline.sigma2
+    ar1_itf_baseline = sigma2_itf_baseline / (1 + phi_itf_baseline**2 - 2 * phi_itf_baseline * np.cos(2 * np.pi * freq_itf_baseline))
+    conf95_itf_baseline = ar1_itf_baseline * chi2.ppf(0.99, 2) / 2
+    period_itf_baseline = 1 / freq_itf_baseline[1:]
+    power_itf_baseline = power_itf_baseline[1:]
+    ar1_itf_baseline = ar1_itf_baseline[1:]
+    conf95_itf_baseline = conf95_itf_baseline[1:]
+    time_itf_baseline = np.arange(len(itf)) / 12
+    power_itf_baseline_100_300.append(power_itf_baseline)
+    period_itf_baseline_100_300.append(period_itf_baseline)
+    ar1_itf_baseline_100_300.append(ar1_itf_baseline)
+    conf95_itf_baseline_100_300.append(conf95_itf_baseline)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_itf_baseline_100_300_mean = np.mean(power_itf_baseline_100_300,axis=0)
+ar1_itf_baseline_100_300_mean = np.mean(ar1_itf_baseline_100_300,axis=0)
+conf95_itf_baseline_100_300_mean = np.mean(conf95_itf_baseline_100_300,axis=0)
+#--------------------------------------------------------------------
+power_itf_10deg_100_300 = []
+period_itf_10deg_100_300 = []
+ar1_itf_10deg_100_300 = []
+conf95_itf_10deg_100_300 = []
+for r in range (0,50):
+    itf = itf_10deg_100_300.isel(r=r).values
+    
+# Power spectrum for ITF
+    freq_itf_10deg, power_itf_10deg = periodogram(itf)
+    model_itf_10deg = AutoReg(itf, lags=1, old_names=False).fit()
+    phi_itf_10deg = model_itf_10deg.params[1]
+    sigma2_itf_10deg = model_itf_10deg.sigma2
+    ar1_itf_10deg = sigma2_itf_10deg / (1 + phi_itf_10deg**2 - 2 * phi_itf_10deg * np.cos(2 * np.pi * freq_itf_10deg))
+    conf95_itf_10deg = ar1_itf_10deg * chi2.ppf(0.99, 2) / 2
+    period_itf_10deg = 1 / freq_itf_10deg[1:]
+    power_itf_10deg = power_itf_10deg[1:]
+    ar1_itf_10deg = ar1_itf_10deg[1:]
+    conf95_itf_10deg = conf95_itf_10deg[1:]
+    time_itf_10deg = np.arange(len(itf)) / 12
+    power_itf_10deg_100_300.append(power_itf_10deg)
+    period_itf_10deg_100_300.append(period_itf_10deg)
+    ar1_itf_10deg_100_300.append(ar1_itf_10deg)
+    conf95_itf_10deg_100_300.append(conf95_itf_10deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_itf_10deg_100_300_mean = np.mean(power_itf_10deg_100_300,axis=0)
+ar1_itf_10deg_100_300_mean = np.mean(ar1_itf_10deg_100_300,axis=0)
+conf95_itf_10deg_100_300_mean = np.mean(conf95_itf_10deg_100_300,axis=0)
+#--------------------------------------------------------------------
+power_itf_15deg_100_300 = []
+period_itf_15deg_100_300 = []
+ar1_itf_15deg_100_300 = []
+conf95_itf_15deg_100_300 = []
+for r in range (0,50):
+    itf = itf_15deg_100_300.isel(r=r).values
+    
+# Power spectrum for ITF
+    freq_itf_15deg, power_itf_15deg = periodogram(itf)
+    model_itf_15deg = AutoReg(itf, lags=1, old_names=False).fit()
+    phi_itf_15deg = model_itf_15deg.params[1]
+    sigma2_itf_15deg = model_itf_15deg.sigma2
+    ar1_itf_15deg = sigma2_itf_15deg / (1 + phi_itf_15deg**2 - 2 * phi_itf_15deg * np.cos(2 * np.pi * freq_itf_15deg))
+    conf95_itf_15deg = ar1_itf_15deg * chi2.ppf(0.99, 2) / 2
+    period_itf_15deg = 1 / freq_itf_15deg[1:]
+    power_itf_15deg = power_itf_15deg[1:]
+    ar1_itf_15deg = ar1_itf_15deg[1:]
+    conf95_itf_15deg = conf95_itf_15deg[1:]
+    time_itf_15deg = np.arange(len(itf)) / 12
+    power_itf_15deg_100_300.append(power_itf_15deg)
+    period_itf_15deg_100_300.append(period_itf_15deg)
+    ar1_itf_15deg_100_300.append(ar1_itf_15deg)
+    conf95_itf_15deg_100_300.append(conf95_itf_15deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_itf_15deg_100_300_mean = np.mean(power_itf_15deg_100_300,axis=0)
+ar1_itf_15deg_100_300_mean = np.mean(ar1_itf_15deg_100_300,axis=0)
+conf95_itf_15deg_100_300_mean = np.mean(conf95_itf_15deg_100_300,axis=0)
+#--------------------------------------------------------------------
+power_itf_20deg_100_300 = []
+period_itf_20deg_100_300 = []
+ar1_itf_20deg_100_300 = []
+conf95_itf_20deg_100_300 = []
+for r in range (0,50):
+    itf = itf_20deg_100_300.isel(r=r).values
+    
+# Power spectrum for ITF
+    freq_itf_20deg, power_itf_20deg = periodogram(itf)
+    model_itf_20deg = AutoReg(itf, lags=1, old_names=False).fit()
+    phi_itf_20deg = model_itf_20deg.params[1]
+    sigma2_itf_20deg = model_itf_20deg.sigma2
+    ar1_itf_20deg = sigma2_itf_20deg / (1 + phi_itf_20deg**2 - 2 * phi_itf_20deg * np.cos(2 * np.pi * freq_itf_20deg))
+    conf95_itf_20deg = ar1_itf_20deg * chi2.ppf(0.99, 2) / 2
+    period_itf_20deg = 1 / freq_itf_20deg[1:]
+    power_itf_20deg = power_itf_20deg[1:]
+    ar1_itf_20deg = ar1_itf_20deg[1:]
+    conf95_itf_20deg = conf95_itf_20deg[1:]
+    time_itf_20deg = np.arange(len(itf)) / 12
+    power_itf_20deg_100_300.append(power_itf_20deg)
+    period_itf_20deg_100_300.append(period_itf_20deg)
+    ar1_itf_20deg_100_300.append(ar1_itf_20deg)
+    conf95_itf_20deg_100_300.append(conf95_itf_20deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_itf_20deg_100_300_mean = np.mean(power_itf_20deg_100_300,axis=0)
+ar1_itf_20deg_100_300_mean = np.mean(ar1_itf_20deg_100_300,axis=0)
+conf95_itf_20deg_100_300_mean = np.mean(conf95_itf_20deg_100_300,axis=0)
+#--------------------------------------------------------------------
+
+
+#-----------------------
+power_enso_baseline = []
+period_enso_baseline = []
+
+for r in range (0,50):
+    enso = enso_baseline.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_enso_baseline, powerx_enso_baseline = periodogram(enso)
+    
+    periodx_enso_baseline = 1 / freqx_enso_baseline[1:]
+    powerx_enso_baseline = powerx_enso_baseline[1:]
+    
+    time_enso_baseline = np.arange(len(enso)) / 12
+    power_enso_baseline.append(powerx_enso_baseline)
+    period_enso_baseline.append(periodx_enso_baseline)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_enso_baseline_mean = np.mean(power_enso_baseline,axis=0)
+
+#--------------------------------------------------------------------
+power_enso_10deg = []
+period_enso_10deg = []
+
+for r in range (0,50):
+    enso = enso_10deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_enso_10deg, powerx_enso_10deg = periodogram(enso)
+    
+    periodx_enso_10deg = 1 / freqx_enso_10deg[1:]
+    powerx_enso_10deg = powerx_enso_10deg[1:]
+    
+    time_enso_10deg = np.arange(len(enso)) / 12
+    power_enso_10deg.append(powerx_enso_10deg)
+    period_enso_10deg.append(periodx_enso_10deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_enso_10deg_mean = np.mean(power_enso_10deg,axis=0)
+
+#--------------------------------------------------------------------
+power_enso_15deg = []
+period_enso_15deg = []
+
+for r in range (0,50):
+    enso = enso_15deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_enso_15deg, powerx_enso_15deg = periodogram(enso)
+    
+    periodx_enso_15deg = 1 / freqx_enso_15deg[1:]
+    powerx_enso_15deg = powerx_enso_15deg[1:]
+    
+    time_enso_15deg = np.arange(len(enso)) / 12
+    power_enso_15deg.append(powerx_enso_15deg)
+    period_enso_15deg.append(periodx_enso_15deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_enso_15deg_mean = np.mean(power_enso_15deg,axis=0)
+
+#--------------------------------------------------------------------
+power_enso_20deg = []
+period_enso_20deg = []
+
+for r in range (0,50):
+    enso = enso_20deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_enso_20deg, powerx_enso_20deg = periodogram(enso)
+    
+    periodx_enso_20deg = 1 / freqx_enso_20deg[1:]
+    powerx_enso_20deg = powerx_enso_20deg[1:]
+    
+    time_enso_20deg = np.arange(len(enso)) / 12
+    power_enso_20deg.append(powerx_enso_20deg)
+    period_enso_20deg.append(periodx_enso_20deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_enso_20deg_mean = np.mean(power_enso_20deg,axis=0)
+
+#--------------------------------------------------------------------
+
+power_iod_baseline = []
+period_iod_baseline = []
+
+for r in range (0,50):
+    iod = iod_baseline.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_iod_baseline, powerx_iod_baseline = periodogram(iod)
+    
+    periodx_iod_baseline = 1 / freqx_iod_baseline[1:]
+    powerx_iod_baseline = powerx_iod_baseline[1:]
+    
+    time_iod_baseline = np.arange(len(iod)) / 12
+    power_iod_baseline.append(powerx_iod_baseline)
+    period_iod_baseline.append(periodx_iod_baseline)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_iod_baseline_mean = np.mean(power_iod_baseline,axis=0)
+
+#--------------------------------------------------------------------
+power_iod_10deg = []
+period_iod_10deg = []
+
+for r in range (0,50):
+    iod = iod_10deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_iod_10deg, powerx_iod_10deg = periodogram(iod)
+    
+    periodx_iod_10deg = 1 / freqx_iod_10deg[1:]
+    powerx_iod_10deg = powerx_iod_10deg[1:]
+    
+    time_iod_10deg = np.arange(len(iod)) / 12
+    power_iod_10deg.append(powerx_iod_10deg)
+    period_iod_10deg.append(periodx_iod_10deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_iod_10deg_mean = np.mean(power_iod_10deg,axis=0)
+
+#--------------------------------------------------------------------
+power_iod_15deg = []
+period_iod_15deg = []
+
+for r in range (0,50):
+    iod = iod_15deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_iod_15deg, powerx_iod_15deg = periodogram(iod)
+    
+    periodx_iod_15deg = 1 / freqx_iod_15deg[1:]
+    powerx_iod_15deg = powerx_iod_15deg[1:]
+    
+    time_iod_15deg = np.arange(len(iod)) / 12
+    power_iod_15deg.append(powerx_iod_15deg)
+    period_iod_15deg.append(periodx_iod_15deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_iod_15deg_mean = np.mean(power_iod_15deg,axis=0)
+
+#--------------------------------------------------------------------
+power_iod_20deg = []
+period_iod_20deg = []
+
+for r in range (0,50):
+    iod = iod_20deg.isel(r=r).values
+    
+# Power spectrum for ITF
+    freqx_iod_20deg, powerx_iod_20deg = periodogram(iod)
+    
+    periodx_iod_20deg = 1 / freqx_iod_20deg[1:]
+    powerx_iod_20deg = powerx_iod_20deg[1:]
+    
+    time_iod_20deg = np.arange(len(iod)) / 12
+    power_iod_20deg.append(powerx_iod_20deg)
+    period_iod_20deg.append(periodx_iod_20deg)
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+power_iod_20deg_mean = np.mean(power_iod_20deg,axis=0)
+
+#--------------------------------------------------------------------
+
+#--------------------------------------------------------------------
+fig, axs = plt.subplots(1, 3, figsize=(18, 6))
+axs[0].plot(period_itf_baseline_100_300[0][:], power_itf_baseline_100_300_mean, label="Baseline", color="k")
+axs[0].plot(period_itf_10deg_100_300[0][:], power_itf_10deg_100_300_mean, label="10deg", color="r")
+axs[0].plot(period_itf_15deg_100_300[0][:], power_itf_15deg_100_300_mean, label="15deg", color="g")
+axs[0].plot(period_itf_20deg_100_300[0][:], power_itf_20deg_100_300_mean, label="20deg", color="b")
+xticks = [(8*12), (4*12), (2*12), (1*12), (0.5*12)]
+xticklabels = [f"{(xtick)/12:.1f}" if xtick != 0 else 'Inf' for xtick in xticks]
+axs[0].set_xticks(xticks, xticklabels)
+axs[0].set_xlim(0, 120)
+axs[0].set_xlabel("Period (years)")
+axs[0].set_ylabel("Power")
+axs[0].set_title("ITF")
+axs[0].grid(True)
+axs[0].legend()
+
+axs[1].plot(period_enso_baseline[1][:], power_enso_baseline_mean, label="Baseline", color="k")
+axs[1].plot(period_enso_10deg[1][:], power_enso_10deg_mean, label="10deg", color="r")
+axs[1].plot(period_enso_15deg[1][:], power_enso_15deg_mean, label="15deg", color="g")
+axs[1].plot(period_enso_20deg[1][:], power_enso_20deg_mean, label="20deg", color="b")
+xticks = [(8*12), (4*12), (2*12), (1*12), (0.5*12)]
+xticklabels = [f"{(xtick)/12:.1f}" if xtick != 0 else 'Inf' for xtick in xticks]
+axs[1].set_xticks(xticks, xticklabels)
+axs[1].set_xlim(0, 120)
+axs[1].set_xlabel("Period (years)")
+axs[1].set_ylabel("Power")
+axs[1].set_title("ENSO")
+axs[1].grid(True)
+axs[1].legend()
+
+axs[2].plot(period_iod_baseline[2][:], power_iod_baseline_mean, label="Baseline", color="k")
+axs[2].plot(period_iod_10deg[2][:], power_iod_10deg_mean, label="10deg", color="r")
+axs[2].plot(period_iod_15deg[2][:], power_iod_15deg_mean, label="15deg", color="g")
+axs[2].plot(period_iod_20deg[2][:], power_iod_20deg_mean, label="20deg", color="b")
+xticks = [(8*12), (4*12), (2*12), (1*12), (0.5*12)]
+xticklabels = [f"{(xtick)/12:.1f}" if xtick != 0 else 'Inf' for xtick in xticks]
+axs[2].set_xticks(xticks, xticklabels)
+axs[2].set_xlim(0, 120)
+axs[2].set_xlabel("Period (years)")
+axs[2].set_ylabel("Power")
+axs[2].set_title("IOD")
+axs[2].grid(True)
+axs[2].legend()
+
+plt.suptitle('Unfiltered Signal Spectrum',fontsize=16)
