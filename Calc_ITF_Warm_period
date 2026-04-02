@@ -1,0 +1,237 @@
+import matplotlib.pyplot as plt 
+import numpy as np  
+import xarray as xr 
+from scipy.stats import linregress
+from matplotlib.patches import Patch
+import cartopy  
+import cartopy.crs as ccrs 
+import pandas as pd
+import math
+import matplotlib as mpl
+import matplotlib.gridspec as gridspec
+import cartopy.feature as cfeature
+from cdo import Cdo
+cdo = Cdo()
+import os
+import xarray as xr
+import warnings
+import sys
+
+warnings.filterwarnings('ignore')
+
+#Step 1: Loading Ocean Current data
+
+#Historical ITF
+datasets = []
+
+for r in range(50):  
+    # loading bar
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+    
+    file_path_pattern = f"/pool/data/CMIP6/data/CMIP/MPI-M/MPI-ESM1-2-LR/historical/r{r+1}*/Omon/vmo/gn/v*/vmo_Omon_MPI-ESM1-2-LR_historical_r{r+1}*_gn_*.nc"
+                        #/pool/data/CMIP6/data/CMIP/MPI-M/MPI-ESM1-2-LR/historical/r{i}*/Omon/vmo/gn/v2*/vmo_Omon_MPI-ESM1-2-LR_historical_r{i}*_gn_*.nc"
+    try:
+        dataset = xr.open_mfdataset(file_path_pattern, combine='by_coords')
+        datasets.append(dataset)
+        
+    except FileNotFoundError:
+        print(f"\nNo files found for realization r{r+1}. Skipping...")
+    except Exception as e:
+        print(f"\nFailed to load dataset for realization r{r+1}: {e}")
+
+print("\nAll datasets loaded.")
+combined_dataset = xr.concat(datasets, dim='r')
+vmo = combined_dataset['vmo'].isel(j=slice(125,150),i=slice(200,250))
+
+ds = xr.open_dataset('/work/uo1075/u302046/ITF/itf_gr_hist.nc')
+itf_gr = ds['secmap']
+
+itf = itf_gr *vmo
+
+itf_sum = itf/-1025
+itf_alldepth_hist = itf_sum/10e6
+
+
+
+print('hist done')
+
+#------------------------------------------------------------
+#SSP245 ITF
+datasets = []
+
+for r in range(50):  
+    # loading bar
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+    
+    file_path_pattern = f"/pool/data/CMIP6/data/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp245/r{r+1}*/Omon/vmo/gn/v*/vmo_Omon_MPI-ESM1-2-LR_ssp245_r{r+1}*_gn_*.nc"
+                        #/pool/data/CMIP6/data/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp245/r10i1p1f1/Omon/tos/gn/v20190710/tos_Omon_MPI-ESM1-2-LR_ssp245_r10i1p1f1_gn_201501-203412.nc
+                        #/pool/data/CMIP6/data/CMIP/MPI-M/MPI-ESM1-2-LR/historical/r10i1p1f1/Omon/tos/gn/v20190710/tos_Omon_MPI-ESM1-2-LR_historical_r10i1p1f1_gn_185001-186912.nc
+    try:
+        dataset = xr.open_mfdataset(file_path_pattern, combine='by_coords')
+        datasets.append(dataset)
+        
+    except FileNotFoundError:
+        print(f"\nNo files found for realization r{r+1}. Skipping...")
+    except Exception as e:
+        print(f"\nFailed to load dataset for realization r{r+1}: {e}")
+
+print("\nAll datasets loaded.")
+combined_dataset = xr.concat(datasets, dim='r')
+vmo = combined_dataset['vmo'].isel(j=slice(125,150),i=slice(200,250))
+
+ds = xr.open_dataset('/work/uo1075/u302046/ITF/itf_gr_ssp245.nc')
+itf_gr = ds['secmap']
+
+
+itf = itf_gr *vmo
+
+itf_sum = itf/-1025
+itf_alldepth_ssp245 = itf_sum/10e6
+
+print('ssp 245 done')
+
+
+
+
+#----------------------------------------------------------------
+itf_ssp245_ge= []
+itf_ssp245_ge.append(itf_alldepth_hist)
+itf_ssp245_ge.append(itf_alldepth_ssp245)
+itf_ssp245_ge_cmb = xr.concat(itf_ssp245_ge,dim='time')
+
+
+
+itf_ssp245_ge_final = itf_ssp245_ge_cmb
+
+#--------------------------------------------------------------------------------------
+
+datasets = []
+
+for r in range(50):  # From 0 to 49, corresponds to r+1 from 1 to 50
+    # Create the loading bar
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+    
+    file_path_pattern = f"/pool/data/CMIP6/data/CMIP/MPI-M/MPI-ESM1-2-LR/historical/r{r+1}*/Amon/tas/gn/v*/tas_Amon_MPI-ESM1-2-LR_historical_r{r+1}*_gn_*.nc"
+    
+    try:
+        dataset = xr.open_mfdataset(file_path_pattern, combine='by_coords')
+        datasets.append(dataset)
+        
+    except FileNotFoundError:
+        print(f"\nNo files found for realization r{r+1}. Skipping...")
+    except Exception as e:
+        print(f"\nFailed to load dataset for realization r{r+1}: {e}")
+
+print("\nAll datasets loaded.")
+combined_dataset = xr.concat(datasets, dim='r')
+tas = combined_dataset['tas']
+
+lat = combined_dataset["lat"]
+weights = np.cos(np.deg2rad(lat))
+weights.name = "weights"
+tas = tas.weighted(weights)
+
+tas_mean = tas.mean(dim=['lat','lon'])
+tas_mean_ge_hist = tas_mean
+
+#Step 2: Loading Global Temperature data
+
+datasets = []
+
+for r in range(50):  # From 0 to 49, corresponds to r+1 from 1 to 50
+    # Create the loading bar
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+    
+    file_path_pattern = f"/pool/data/CMIP6/data/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp245/r{r+1}*/Amon/tas/gn/v*/tas_Amon_MPI-ESM1-2-LR_ssp245_r{r+1}*_gn_*.nc"
+    
+    try:
+        dataset = xr.open_mfdataset(file_path_pattern, combine='by_coords')
+        datasets.append(dataset)
+        
+    except FileNotFoundError:
+        print(f"\nNo files found for realization r{r+1}. Skipping...")
+    except Exception as e:
+        print(f"\nFailed to load dataset for realization r{r+1}: {e}")
+
+print("\nAll datasets loaded.")
+combined_dataset = xr.concat(datasets, dim='r')
+tas = combined_dataset['tas']
+
+lat = combined_dataset["lat"]
+weights = np.cos(np.deg2rad(lat))
+weights.name = "weights"
+tas = tas.weighted(weights)
+
+tas_mean = tas.mean(dim=['lat','lon'])
+tas_mean_ge_ssp245 = tas_mean
+
+#Step 3: calculate baseline mean Global Temperature data
+
+baseline = tas_mean_ge_hist.sel(time=slice('1850','1900')).mean(dim='time')
+#print(baseline)
+
+#Step 4: calculate temperature anomalies
+
+ssp245_ge_tas= []
+ssp245_ge_tas.append(tas_mean_ge_hist)
+ssp245_ge_tas.append(tas_mean_ge_ssp245)
+ssp245_ge_cmb_tas = xr.concat(ssp245_ge_tas,dim='time')
+
+ssp245_ge_cmb_tas_anom = ssp245_ge_cmb_tas-baseline
+
+#Step 5: find indices for respective warming period
+deg_10_index=[]
+deg_15_index=[]
+deg_20_index=[]
+
+for r in range(50):
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+    s245 = ssp245_ge_cmb_tas_anom.isel(r=r).rolling(time=30*12, center=True).mean()
+    s245_val = s245.values
+    mask = s245 >= 1
+    indices = np.nonzero(mask.values)[0]
+    deg_10 = indices[0]
+    deg_10_index.append(deg_10)
+
+    mask = s245 >= 1.5
+    indices = np.nonzero(mask.values)[0]
+    deg_15 = indices[0]
+    deg_15_index.append(deg_15)
+
+    mask = s245 >= 2
+    indices = np.nonzero(mask.values)[0]
+    deg_20 = indices[0]
+    deg_20_index.append(deg_20)
+    
+print(deg_10_index)
+print(deg_15_index)
+print(deg_20_index)
+
+itf_ssp245_ge_final
+
+#------------------------------------------------------------------------
+#Step 6: Data Writing
+
+itf_ssp245_20deg = np.zeros((50, 40,360,25,50))
+
+for r in range (50):
+    itf_ssp245_20deg[r] = itf_ssp245_ge_final.isel(r=r).isel(time=slice((deg_20_index[r]-(15*12)),(deg_20_index[r]+(15*12))))
+    bar = '#' * (r + 1) + '-' * (50 - (r + 1))
+    sys.stdout.write(f'\r[{bar}] {r+1}/50')
+    sys.stdout.flush()
+
+itf_ssp245_20deg_nc = xr.DataArray(itf_ssp245_20deg
+                                ,dims=['r','lev','time','j','i']
+                                )
+itf_ssp245_20deg_nc
+itf_ssp245_20deg_nc.to_netcdf('/work/uo1075/u302046/ITF/data/itf_new/itf_ssp245_ge_20deg.nc')
